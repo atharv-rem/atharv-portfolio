@@ -17,10 +17,10 @@ export function ResumeDrawer() {
   const handleResumeClick = (e: React.MouseEvent<HTMLElement>) => {
     e.preventDefault();
     const downloadLink = document.createElement("a");
-    downloadLink.href = "/resume.pdf";
+    downloadLink.href = "/api/resume";
     downloadLink.download = "Atharv_Remeshan_Resume.pdf";
     downloadLink.click();
-    window.open("/resume.pdf", "_blank", "noopener,noreferrer");
+    window.open("/api/resume", "_blank", "noopener,noreferrer");
   };
 
   return (
