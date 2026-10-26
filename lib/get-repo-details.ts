@@ -63,6 +63,7 @@ const GET_PORTFOLIO_PROJECTS = `
 `;
 
 const FEATURED = {
+  "better-search": ["typescript", "go", "rust"],
   "opacity": ["typescript", "next.js"],
   "casp": ["typescript", "go", "next.js", "redis", "postgres", "electricsql", "tanstack"],
   "design-index-3.0": ["astro", "typescript", "redis"],
@@ -82,6 +83,22 @@ const EXPERIMENTAL = {
 
 const FALLBACK_PROJECT_DATA = {
   featured: [
+    {
+      id: "better-search",
+      name: "better-search",
+      description: "better windows search",
+      url: "https://github.com/atharv-rem/better-search",
+      homepageUrl: "https://bettersearch.site",
+      createdAt: "2026-06-14T12:47:47Z",
+      defaultBranchRef: {
+        target: {
+          oid: "1391ff3",
+          message: "chore(main): release 0.3.1",
+          committedDate: "2026-10-25T17:21:02Z",
+        },
+      },
+      languagesList: FEATURED["better-search"],
+    },
     {
       id: "opacity",
       name: "opacity",
@@ -199,7 +216,7 @@ const FALLBACK_PROJECT_DATA = {
   ],
 };
 
-const IN_PROGRESS_REPOS = new Set(["casp", "opacity"]);
+const IN_PROGRESS_REPOS = new Set(["better-search", "casp", "opacity"]);
 
 function attachInProgress(projects: { featured: any[]; experimental: any[] }) {
   const markRepo = (repo: any) => ({
@@ -349,6 +366,6 @@ export const getProjects = unstable_cache(
 
     return attachInProgress(FALLBACK_PROJECT_DATA);
   },
-  ["get-portfolio-projects-v8"],
+  ["get-portfolio-projects-v10"],
   { revalidate: 3600, tags: ["projects", "get-portfolio-projects"] }
 );
