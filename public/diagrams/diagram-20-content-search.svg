@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="100%" height="100%" style="background:#0e1012;border-radius:14px;border:1px solid #23272b">
+  <defs>
+    <pattern id="grid20" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#1c2024" />
+    </pattern>
+  </defs>
+
+  <rect width="800" height="360" fill="url(#grid20)" />
+
+  <!-- Header Plate -->
+  <rect x="24" y="18" width="752" height="34" rx="6" fill="#15181c" stroke="#2b3036" stroke-width="1" />
+  <circle cx="42" cy="35" r="4" fill="#38bdf8" />
+  <text x="56" y="39" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="12" font-weight="600" letter-spacing="1">PLATE 18 · CONTENT SEARCH DISPATCH &amp; COM INTEGRATION</text>
+  <text x="760" y="39" text-anchor="end" fill="#64748b" font-family="ui-monospace, monospace" font-size="10">WINDOWS SEARCH HYBRID FEDERATION</text>
+
+  <!-- Query Flow -->
+  <g transform="translate(36, 75)" font-family="ui-monospace, monospace">
+    <!-- Box 1: Input -->
+    <g transform="translate(0, 0)">
+      <rect width="180" height="150" rx="8" fill="#14181e" stroke="#334155" />
+      <text x="14" y="24" fill="#38bdf8" font-size="11" font-weight="bold">1. Query Prefix</text>
+      <rect x="14" y="38" width="150" height="30" rx="4" fill="#0f172a" stroke="#0284c7" />
+      <text x="22" y="58" fill="#38bdf8" font-size="11" font-weight="bold">\ tax notes</text>
+      <text x="14" y="90" fill="#94a3b8" font-size="8">Prefix '\' signals search</text>
+      <text x="14" y="104" fill="#94a3b8" font-size="8">inside file contents.</text>
+      <text x="14" y="125" fill="#f59e0b" font-size="8">Zero local content indexing</text>
+    </g>
+
+    <path d="M 180 75 L 220 75" stroke="#38bdf8" stroke-width="2" />
+    <polygon points="220,71 228,75 220,79" fill="#38bdf8" />
+
+    <!-- Box 2: Dedicated STA Thread -->
+    <g transform="translate(228, 0)">
+      <rect width="210" height="150" rx="8" fill="#14181e" stroke="#f59e0b" stroke-width="1.2" />
+      <text x="14" y="24" fill="#fcd34d" font-size="11" font-weight="bold">2. Dedicated STA Thread</text>
+      <text x="14" y="42" fill="#94a3b8" font-size="9">Single-Threaded Apartment</text>
+      <g transform="translate(14, 55)" font-size="8">
+        <rect width="182" height="24" rx="3" fill="#241a12" />
+        <text x="8" y="16" fill="#fcd34d">COM thread affinity</text>
+        <rect y="28" width="182" height="24" rx="3" fill="#241a12" />
+        <text x="8" y="16" fill="#fcd34d">Connection kept persistent</text>
+        <rect y="56" width="182" height="24" rx="3" fill="#241a12" />
+        <text x="8" y="16" fill="#fcd34d">Sanitizes strange characters</text>
+      </g>
+    </g>
+
+    <path d="M 438 75 L 478 75" stroke="#38bdf8" stroke-width="2" />
+    <polygon points="478,71 486,75 478,79" fill="#38bdf8" />
+
+    <!-- Box 3: Windows Search -->
+    <g transform="translate(486, 0)">
+      <rect width="240" height="150" rx="8" fill="#14181e" stroke="#22c55e" stroke-width="1.2" />
+      <text x="14" y="24" fill="#4ade80" font-size="11" font-weight="bold">3. Windows Search Engine</text>
+      <text x="14" y="42" fill="#94a3b8" font-size="9">Built-in OS content index</text>
+      <g transform="translate(14, 55)" font-size="8">
+        <rect width="212" height="24" rx="3" fill="#112217" />
+        <text x="8" y="16" fill="#86efac">Scans Word, PDFs, Text</text>
+        <rect y="28" width="212" height="24" rx="3" fill="#112217" />
+        <text x="8" y="16" fill="#86efac">Single-call bulk fetch</text>
+        <rect y="56" width="212" height="24" rx="3" fill="#112217" />
+        <text x="8" y="16" fill="#86efac">Returns raw matching paths</text>
+      </g>
+    </g>
+
+    <!-- Bottom: Ranking Enrichment -->
+    <g transform="translate(0, 175)">
+      <rect width="726" height="65" rx="8" fill="#08283d" stroke="#0284c7" />
+      <text x="20" y="24" fill="#38bdf8" font-size="11" font-weight="bold">Federated Ranking Join with Better Search `index.db`</text>
+      <text x="20" y="42" fill="#cbd5e1" font-size="9">Paths returned from Windows Search are joined against Better Search history (`open_count` and recency).</text>
+      <text x="20" y="54" fill="#94a3b8" font-size="8">Your most-opened files matching the content search still rise to the top.</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 370" width="100%" height="100%" style="background:#0e1012;border-radius:14px;border:1px solid #23272b">
+  <defs>
+    <pattern id="grid24" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#1c2024" />
+    </pattern>
+  </defs>
+
+  <rect width="800" height="370" fill="url(#grid24)" />
+
+  <!-- Header Plate -->
+  <rect x="24" y="18" width="752" height="34" rx="6" fill="#15181c" stroke="#2b3036" stroke-width="1" />
+  <circle cx="42" cy="35" r="4" fill="#38bdf8" />
+  <text x="56" y="39" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="12" font-weight="600" letter-spacing="1">PLATE 22 · CONCENTRIC DEFENSE-IN-DEPTH SECURITY ANATOMY</text>
+  <text x="760" y="39" text-anchor="end" fill="#64748b" font-family="ui-monospace, monospace" font-size="10">FOUR SECURITY LAYERS</text>
+
+  <!-- Concentric Rings Illustration -->
+  <g transform="translate(190, 205)">
+    <!-- Layer 1: Outermost (UI) -->
+    <circle cx="0" cy="0" r="130" fill="#131922" stroke="#334155" stroke-width="1.5" />
+    
+    <!-- Layer 2: Window Boundary -->
+    <circle cx="0" cy="0" r="100" fill="#152130" stroke="#0284c7" stroke-width="1.5" stroke-opacity="0.6" />
+
+    <!-- Layer 3: Native Core -->
+    <circle cx="0" cy="0" r="70" fill="#122d3e" stroke="#38bdf8" stroke-width="1.5" />
+
+    <!-- Layer 4: Minimal Admin Center -->
+    <circle cx="0" cy="0" r="40" fill="#1c2b20" stroke="#22c55e" stroke-width="2" />
+    <circle cx="0" cy="0" r="6" fill="#4ade80" />
+  </g>
+
+  <!-- Labels & Callout Leaders -->
+  <g transform="translate(370, 75)" font-family="ui-monospace, monospace">
+    <!-- Callout 4: Core Center -->
+    <g transform="translate(0, 0)">
+      <rect width="380" height="48" rx="6" fill="#13241b" stroke="#22c55e" stroke-width="1" />
+      <text x="14" y="20" fill="#4ade80" font-size="10" font-weight="bold">Layer 4 (Core): Minimal Elevated Indexer</text>
+      <text x="14" y="34" fill="#86efac" font-size="8">Runs strictly for 10s. Read-only disk volume access. Zero network.</text>
+    </g>
+
+    <!-- Callout 3: Rust Core -->
+    <g transform="translate(0, 60)">
+      <rect width="380" height="48" rx="6" fill="#0f2638" stroke="#38bdf8" stroke-width="1" />
+      <text x="14" y="20" fill="#38bdf8" font-size="10" font-weight="bold">Layer 3: Rust Native Process (Tauri Core)</text>
+      <text x="14" y="34" fill="#94a3b8" font-size="8">Controls OS shortcuts, window handles, and Windows Credential Manager.</text>
+    </g>
+
+    <!-- Callout 2: Window Boundaries -->
+    <g transform="translate(0, 120)">
+      <rect width="380" height="48" rx="6" fill="#161e2a" stroke="#0284c7" stroke-width="1" />
+      <text x="14" y="20" fill="#7dd3fc" font-size="10" font-weight="bold">Layer 2: Window Token Isolation</text>
+      <text x="14" y="34" fill="#94a3b8" font-size="8">Search, Settings, and Setup windows receive only minimal required permissions.</text>
+    </g>
+
+    <!-- Callout 1: Outermost Webview -->
+    <g transform="translate(0, 180)">
+      <rect width="380" height="48" rx="6" fill="#14181f" stroke="#334155" stroke-width="1" />
+      <text x="14" y="20" fill="#cbd5e1" font-size="10" font-weight="bold">Layer 1: Sandboxed WebView2 (Frontend)</text>
+      <text x="14" y="34" fill="#64748b" font-size="8">Strict Content Security Policy. Cannot load external scripts or phone home.</text>
+    </g>
+  </g>
+</svg>

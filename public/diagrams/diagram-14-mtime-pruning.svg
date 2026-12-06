@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="100%" height="100%" style="background:#0e1012;border-radius:14px;border:1px solid #23272b">
+  <defs>
+    <pattern id="grid14" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#1c2024" />
+    </pattern>
+  </defs>
+
+  <rect width="800" height="360" fill="url(#grid14)" />
+
+  <!-- Header Plate -->
+  <rect x="24" y="18" width="752" height="34" rx="6" fill="#15181c" stroke="#2b3036" stroke-width="1" />
+  <circle cx="42" cy="35" r="4" fill="#38bdf8" />
+  <text x="56" y="39" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="12" font-weight="600" letter-spacing="1">PLATE 13 · DIRECTORY MTIME RECONCILIATION &amp; PRUNING ANATOMY</text>
+  <text x="760" y="39" text-anchor="end" fill="#64748b" font-family="ui-monospace, monospace" font-size="10">STARTUP CATCH-UP SHORTCUT</text>
+
+  <!-- Exploded Directory Hierarchy -->
+  <g transform="translate(36, 75)" font-family="ui-monospace, monospace">
+    <!-- Root -->
+    <rect x="0" y="0" width="180" height="38" rx="6" fill="#1e293b" stroke="#475569" />
+    <text x="14" y="24" fill="#38bdf8" font-size="11" font-weight="bold">C:\Users\Sam</text>
+
+    <!-- Branch A: Unchanged Subtree (Pruned) -->
+    <path d="M 90 38 L 90 80 L 140 80" fill="none" stroke="#64748b" stroke-width="1.5" />
+    <g transform="translate(140, 60)">
+      <rect width="588" height="74" rx="6" fill="#15191e" stroke="#334155" />
+      <text x="14" y="22" fill="#cbd5e1" font-size="11" font-weight="bold">Folder: "Projects/"</text>
+      <text x="14" y="38" fill="#94a3b8" font-size="9">Disk Modified: 2026-10-25 14:00  ==  Index Record: 2026-10-25 14:00</text>
+      
+      <rect x="14" y="46" width="360" height="20" rx="3" fill="#112217" stroke="#16a34a" />
+      <text x="22" y="60" fill="#4ade80" font-size="9" font-weight="bold">✓ MATCH: PRUNED (50,000 sub-files skipped with zero disk I/O)</text>
+    </g>
+
+    <!-- Branch B: Changed Subtree (Inspected) -->
+    <path d="M 90 80 L 90 180 L 140 180" fill="none" stroke="#38bdf8" stroke-width="2" />
+    <g transform="translate(140, 160)">
+      <rect width="588" height="96" rx="6" fill="#0d2130" stroke="#0284c7" stroke-width="1.2" />
+      <text x="14" y="22" fill="#38bdf8" font-size="11" font-weight="bold">Folder: "Downloads/"</text>
+      <text x="14" y="38" fill="#94a3b8" font-size="9">Disk Modified: 2026-10-30 18:30  !=  Index Record: 2026-10-30 09:15</text>
+      
+      <rect x="14" y="48" width="420" height="20" rx="3" fill="#3b1d0d" stroke="#f59e0b" />
+      <text x="22" y="62" fill="#fbbf24" font-size="9" font-weight="bold">⚠ MISMATCH: Folder inspected to reconcile changed files</text>
+
+      <text x="14" y="86" fill="#7dd3fc" font-size="9">Only listing folders whose timestamp changed while Better Search was closed.</text>
+    </g>
+
+    <!-- Bottom Stat -->
+    <text x="14" y="280" fill="#64748b" font-size="9">Startup check completes in &lt;1.5 seconds by eliminating 99% of unchanged disk directory queries.</text>
+  </g>
+</svg>

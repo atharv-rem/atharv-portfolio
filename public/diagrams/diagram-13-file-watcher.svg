@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="100%" height="100%" style="background:#0e1012;border-radius:14px;border:1px solid #23272b">
+  <defs>
+    <pattern id="grid13" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#1c2024" />
+    </pattern>
+  </defs>
+
+  <rect width="800" height="360" fill="url(#grid13)" />
+
+  <!-- Header Plate -->
+  <rect x="24" y="18" width="752" height="34" rx="6" fill="#15181c" stroke="#2b3036" stroke-width="1" />
+  <circle cx="42" cy="35" r="4" fill="#38bdf8" />
+  <text x="56" y="39" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="12" font-weight="600" letter-spacing="1">PLATE 12 · FILE WATCHER STATE MACHINE &amp; GROUND TRUTH PIPELINE</text>
+  <text x="760" y="39" text-anchor="end" fill="#64748b" font-family="ui-monospace, monospace" font-size="10">DEBOUNCED SETTLING ENGINE</text>
+
+  <!-- Process Pipeline -->
+  <g transform="translate(36, 75)" font-family="ui-monospace, monospace">
+    <!-- Step 1: Raw Events -->
+    <g transform="translate(0, 0)">
+      <rect width="160" height="180" rx="8" fill="#14181e" stroke="#334155" />
+      <text x="14" y="24" fill="#94a3b8" font-size="10" font-weight="bold">1. Out-of-Order</text>
+      <text x="14" y="38" fill="#64748b" font-size="8">Windows API Events</text>
+
+      <g transform="translate(12, 50)" font-size="8">
+        <rect width="136" height="22" rx="3" fill="#1f1a16" stroke="#d97706" />
+        <text x="8" y="14" fill="#fbbf24">Rename: A → B</text>
+
+        <rect y="28" width="136" height="22" rx="3" fill="#241417" stroke="#dc2626" />
+        <text x="8" y="14" fill="#f87171">Delete: file B</text>
+
+        <rect y="56" width="136" height="22" rx="3" fill="#14211a" stroke="#16a34a" />
+        <text x="8" y="14" fill="#4ade80">Create: new B</text>
+
+        <rect y="84" width="136" height="22" rx="3" fill="#1f1a16" stroke="#d97706" />
+        <text x="8" y="14" fill="#fbbf24">Write: file B</text>
+      </g>
+    </g>
+
+    <!-- Arrow 1 -->
+    <path d="M 160 90 L 196 90" stroke="#38bdf8" stroke-width="2" />
+    <polygon points="196,86 204,90 196,94" fill="#38bdf8" />
+
+    <!-- Step 2: Dirty Set Buffer -->
+    <g transform="translate(204, 0)">
+      <rect width="160" height="180" rx="8" fill="#14181e" stroke="#38bdf8" stroke-width="1.2" />
+      <text x="14" y="24" fill="#38bdf8" font-size="10" font-weight="bold">2. Dirty Path Set</text>
+      <text x="14" y="38" fill="#94a3b8" font-size="8">Strips fragile order</text>
+
+      <g transform="translate(12, 55)" font-size="9">
+        <rect width="136" height="40" rx="4" fill="#0c1f2e" stroke="#0284c7" />
+        <text x="8" y="18" fill="#7dd3fc" font-size="8">Hash Set entry:</text>
+        <text x="8" y="30" fill="#38bdf8" font-weight="bold">"C:\Data\B.txt"</text>
+
+        <text x="8" y="60" fill="#64748b" font-size="8">All intermediate</text>
+        <text x="8" y="72" fill="#64748b" font-size="8">event chaos merged</text>
+        <text x="8" y="84" fill="#64748b" font-size="8">into 1 unique target</text>
+      </g>
+    </g>
+
+    <!-- Arrow 2 -->
+    <path d="M 364 90 L 400 90" stroke="#f59e0b" stroke-width="2" />
+    <polygon points="400,86 408,90 400,94" fill="#f59e0b" />
+
+    <!-- Step 3: Debounce Delay -->
+    <g transform="translate(408, 0)">
+      <rect width="140" height="180" rx="8" fill="#191714" stroke="#d97706" />
+      <text x="14" y="24" fill="#fbbf24" font-size="10" font-weight="bold">3. Debounce</text>
+      <text x="14" y="38" fill="#94a3b8" font-size="8">Quiet Period</text>
+
+      <g transform="translate(14, 60)" text-anchor="middle">
+        <circle cx="56" cy="30" r="24" fill="#2d1c0b" stroke="#f59e0b" stroke-width="1.5" />
+        <text x="56" y="34" fill="#fcd34d" font-size="12" font-weight="bold">2.0s</text>
+        <text x="56" y="74" fill="#94a3b8" font-size="8">Wait for write</text>
+        <text x="56" y="86" fill="#94a3b8" font-size="8">activity to pause</text>
+      </g>
+    </g>
+
+    <!-- Arrow 3 -->
+    <path d="M 548 90 L 584 90" stroke="#22c55e" stroke-width="2" />
+    <polygon points="584,86 592,90 584,94" fill="#22c55e" />
+
+    <!-- Step 4: Ground Truth Check -->
+    <g transform="translate(592, 0)">
+      <rect width="136" height="180" rx="8" fill="#112217" stroke="#16a34a" stroke-width="1.2" />
+      <text x="12" y="24" fill="#4ade80" font-size="10" font-weight="bold">4. Real Disk</text>
+      <text x="12" y="38" fill="#94a3b8" font-size="8">Inspect reality</text>
+
+      <g transform="translate(10, 55)" font-size="8">
+        <rect width="116" height="42" rx="3" fill="#143320" stroke="#22c55e" />
+        <text x="6" y="16" fill="#86efac" font-weight="bold">File Exists?</text>
+        <text x="6" y="30" fill="#cbd5e1">→ Upsert into DB</text>
+
+        <rect y="50" width="116" height="42" rx="3" fill="#261518" stroke="#ef4444" />
+        <text x="6" y="16" fill="#fca5a5" font-weight="bold">File Missing?</text>
+        <text x="6" y="30" fill="#cbd5e1">→ Remove from DB</text>
+      </g>
+    </g>
+
+    <!-- Bottom summary banner -->
+    <g transform="translate(0, 200)">
+      <rect width="728" height="46" rx="6" fill="#151920" stroke="#252b34" />
+      <text x="16" y="20" fill="#38bdf8" font-size="10" font-weight="bold">Key Takeaway: Never Trust the Jumbled Story of Events</text>
+      <text x="16" y="34" fill="#94a3b8" font-size="9">By inspecting actual disk reality after settling, renames, deletes, and quick replaces always land on 100% truth.</text>
+    </g>
+  </g>
+</svg>

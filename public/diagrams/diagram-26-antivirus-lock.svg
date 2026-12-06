@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="100%" height="100%" style="background:#0e1012;border-radius:14px;border:1px solid #23272b">
+  <defs>
+    <pattern id="grid26" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#1c2024" />
+    </pattern>
+  </defs>
+
+  <rect width="800" height="360" fill="url(#grid26)" />
+
+  <!-- Header Plate -->
+  <rect x="24" y="18" width="752" height="34" rx="6" fill="#15181c" stroke="#2b3036" stroke-width="1" />
+  <circle cx="42" cy="35" r="4" fill="#38bdf8" />
+  <text x="56" y="39" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="12" font-weight="600" letter-spacing="1">PLATE 24 · ANTIVIRUS LOCK CONTENTION &amp; ATOMIC SWAP ANATOMY</text>
+  <text x="760" y="39" text-anchor="end" fill="#64748b" font-family="ui-monospace, monospace" font-size="10">INSTALLER FAILURE VS. DELETE RETRY LOOP</text>
+
+  <!-- Two Columns: Standard Failure vs. Better Search Fix -->
+  <g transform="translate(36, 75)" font-family="ui-monospace, monospace">
+    <!-- Left: Standard Installer Fails -->
+    <g transform="translate(0, 0)">
+      <rect width="340" height="250" rx="8" fill="#161214" stroke="#7f1d1d" stroke-width="1" />
+      <rect x="12" y="12" width="160" height="22" rx="4" fill="#3b1114" />
+      <text x="20" y="27" fill="#fca5a5" font-size="10" font-weight="bold">STANDARD INSTALLER</text>
+
+      <g transform="translate(14, 46)" font-size="9">
+        <rect width="310" height="40" rx="4" fill="#241417" stroke="#991b1b" />
+        <text x="10" y="18" fill="#f87171">1. Installer asks Windows:</text>
+        <text x="10" y="30" fill="#cbd5e1">"Does any process have this EXE open?"</text>
+
+        <rect y="48" width="310" height="50" rx="4" fill="#241417" stroke="#991b1b" />
+        <text x="10" y="18" fill="#f87171">2. Antivirus (e.g. McAfee) holds handle:</text>
+        <text x="10" y="32" fill="#cbd5e1">Active background scanning read lock</text>
+        <text x="10" y="44" fill="#fca5a5">Cannot be killed by standard taskkill!</text>
+
+        <rect y="106" width="310" height="38" rx="4" fill="#3f1317" stroke="#ef4444" stroke-width="1.5" />
+        <text x="10" y="18" fill="#fca5a5" font-weight="bold">3. Update Fails with Error:</text>
+        <text x="10" y="30" fill="#f87171">"Failed to kill: Access Denied"</text>
+      </g>
+    </g>
+
+    <!-- Right: Better Search Fix -->
+    <g transform="translate(388, 0)">
+      <rect width="340" height="250" rx="8" fill="#0f1f2e" stroke="#0284c7" stroke-width="1.2" />
+      <rect x="12" y="12" width="180" height="22" rx="4" fill="#082f49" />
+      <text x="20" y="27" fill="#38bdf8" font-size="10" font-weight="bold">BETTER SEARCH FIX (v0.4.1)</text>
+
+      <g transform="translate(14, 46)" font-size="9">
+        <rect width="310" height="36" rx="4" fill="#142c40" stroke="#0284c7" />
+        <text x="10" y="16" fill="#38bdf8">1. Pre-Install Hook Signals Job Object:</text>
+        <text x="10" y="28" fill="#cbd5e1">Cleanly stops helpers without leaving locks</text>
+
+        <rect y="44" width="310" height="54" rx="4" fill="#142c40" stroke="#0284c7" />
+        <text x="10" y="16" fill="#38bdf8">2. Delete in Retry Loop (FILE_SHARE_DELETE):</text>
+        <text x="10" y="28" fill="#cbd5e1">Scanning handles permit deleting the file!</text>
+        <text x="10" y="42" fill="#7dd3fc">Deletes old binary in retry loop until gone.</text>
+
+        <rect y="106" width="310" height="38" rx="4" fill="#11291b" stroke="#16a34a" stroke-width="1.2" />
+        <text x="10" y="18" fill="#86efac" font-weight="bold">3. Clean Path: Update Succeeds</text>
+        <text x="10" y="30" fill="#22c55e">With no file left to ask about, check passes!</text>
+      </g>
+    </g>
+  </g>
+</svg>

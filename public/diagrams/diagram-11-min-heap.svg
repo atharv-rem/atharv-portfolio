@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 370" width="100%" height="100%" style="background:#0e1012;border-radius:14px;border:1px solid #23272b">
+  <defs>
+    <pattern id="grid11" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#1c2024" />
+    </pattern>
+  </defs>
+
+  <rect width="800" height="370" fill="url(#grid11)" />
+
+  <!-- Header Plate -->
+  <rect x="24" y="18" width="752" height="34" rx="6" fill="#15181c" stroke="#2b3036" stroke-width="1" />
+  <circle cx="42" cy="35" r="4" fill="#38bdf8" />
+  <text x="56" y="39" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="12" font-weight="600" letter-spacing="1">PLATE 10 · BOUNDED MIN-HEAP STREAMING RANKING ANATOMY</text>
+  <text x="760" y="39" text-anchor="end" fill="#64748b" font-family="ui-monospace, monospace" font-size="10">GO RUNTIME VS. SQL ORDER BY</text>
+
+  <!-- Left: Raw Matches Stream from SQLite -->
+  <g transform="translate(36, 75)" font-family="ui-monospace, monospace">
+    <rect width="210" height="250" rx="8" fill="#13171c" stroke="#334155" />
+    <text x="16" y="24" fill="#94a3b8" font-size="11" font-weight="bold">1. SQLite Stream</text>
+    <text x="16" y="40" fill="#64748b" font-size="9">5,000 raw FTS5 matches</text>
+
+    <!-- Incoming Items -->
+    <g transform="translate(16, 55)" font-size="10">
+      <rect x="0" y="0" width="178" height="30" rx="4" fill="#1e242c" stroke="#475569" />
+      <text x="10" y="20" fill="#cbd5e1">Match #1 (Score: 85)</text>
+
+      <rect x="0" y="36" width="178" height="30" rx="4" fill="#1e242c" stroke="#475569" />
+      <text x="10" y="20" fill="#cbd5e1">Match #2 (Score: 12)</text>
+
+      <rect x="0" y="72" width="178" height="30" rx="4" fill="#1e242c" stroke="#475569" />
+      <text x="10" y="20" fill="#cbd5e1">Match #3 (Score: 94)</text>
+
+      <text x="40" y="125" fill="#64748b" font-size="12">... ↓ ...</text>
+      <text x="10" y="160" fill="#64748b" font-size="9">Streams into Go buffer without SQL sorting</text>
+    </g>
+  </g>
+
+  <!-- Flow Arrow -->
+  <path d="M 246 195 L 296 195" stroke="#38bdf8" stroke-width="2" />
+  <polygon points="296,191 304,195 296,199" fill="#38bdf8" />
+
+  <!-- Center: Bounded Min-Heap -->
+  <g transform="translate(306, 75)" font-family="ui-monospace, monospace">
+    <rect width="260" height="250" rx="8" fill="#0c1f2e" stroke="#0284c7" stroke-width="1.5" />
+    <text x="16" y="24" fill="#38bdf8" font-size="11" font-weight="bold">2. Bounded Min-Heap (N=20)</text>
+    <text x="16" y="40" fill="#94a3b8" font-size="9">Holds only top 20 items in memory</text>
+
+    <!-- Heap Root Element -->
+    <g transform="translate(16, 55)">
+      <rect width="228" height="54" rx="6" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5" />
+      <text x="12" y="20" fill="#fcd34d" font-size="10" font-weight="bold">Heap Root: Score 42 (Worst Kept)</text>
+      <text x="12" y="36" fill="#94a3b8" font-size="9">Threshold comparison gate</text>
+    </g>
+
+    <!-- Comparator Rules -->
+    <g transform="translate(16, 125)" font-size="9">
+      <rect width="228" height="34" rx="4" fill="#1c1618" stroke="#7f1d1d" />
+      <text x="8" y="16" fill="#fca5a5" font-weight="bold">New Match Score &lt; 42:</text>
+      <text x="8" y="27" fill="#f87171">Dropped instantly. 0 allocations.</text>
+
+      <rect y="42" width="228" height="34" rx="4" fill="#0e2a22" stroke="#059669" />
+      <text x="8" y="16" fill="#6ee7b7" font-weight="bold">New Match Score &gt; 42:</text>
+      <text x="8" y="27" fill="#34d399">Pop root, insert match, sift-down.</text>
+    </g>
+  </g>
+
+  <!-- Flow Arrow -->
+  <path d="M 566 195 L 616 195" stroke="#22c55e" stroke-width="2" />
+  <polygon points="616,191 624,195 616,199" fill="#22c55e" />
+
+  <!-- Right: Final Winners -->
+  <g transform="translate(626, 75)" font-family="ui-monospace, monospace">
+    <rect width="140" height="250" rx="8" fill="#13171c" stroke="#22c55e" stroke-width="1.2" />
+    <text x="14" y="24" fill="#22c55e" font-size="11" font-weight="bold">3. Final Top 20</text>
+    <text x="14" y="40" fill="#94a3b8" font-size="9">Sorted &amp; sent</text>
+
+    <!-- Final list -->
+    <g transform="translate(12, 55)" font-size="9">
+      <rect x="0" y="0" width="116" height="22" rx="3" fill="#182029" stroke="#334155" /><text x="6" y="15" fill="#38bdf8">#1 Winner (98)</text>
+      <rect x="0" y="26" width="116" height="22" rx="3" fill="#182029" stroke="#334155" /><text x="6" y="15" fill="#38bdf8">#2 Winner (94)</text>
+      <rect x="0" y="52" width="116" height="22" rx="3" fill="#182029" stroke="#334155" /><text x="6" y="15" fill="#38bdf8">#3 Winner (91)</text>
+      <text x="35" y="100" fill="#64748b">... ↓ ...</text>
+      <rect x="0" y="115" width="116" height="22" rx="3" fill="#182029" stroke="#334155" /><text x="6" y="15" fill="#94a3b8">#20 Winner (46)</text>
+    </g>
+    <text x="14" y="225" fill="#22c55e" font-size="8" font-weight="bold">80% faster than SQL ORDER BY</text>
+  </g>
+</svg>

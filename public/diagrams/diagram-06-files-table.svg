@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="100%" height="100%" style="background:#0e1012;border-radius:14px;border:1px solid #23272b">
+  <defs>
+    <pattern id="grid6" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#1c2024" />
+    </pattern>
+  </defs>
+
+  <rect width="800" height="360" fill="url(#grid6)" />
+
+  <!-- Header Plate -->
+  <rect x="24" y="18" width="752" height="34" rx="6" fill="#15181c" stroke="#2b3036" stroke-width="1" />
+  <circle cx="42" cy="35" r="4" fill="#38bdf8" />
+  <text x="56" y="39" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="12" font-weight="600" letter-spacing="1">PLATE 05 · SQLITE FILES TABLE SCHEMA ANATOMY</text>
+  <text x="760" y="39" text-anchor="end" fill="#64748b" font-family="ui-monospace, monospace" font-size="10">NORMALIZED LEAF-ONLY STORAGE</text>
+
+  <!-- Table Container -->
+  <g transform="translate(24, 66)" font-family="ui-monospace, monospace">
+    <rect width="752" height="268" rx="8" fill="#13161a" stroke="#2c333a" stroke-width="1" />
+    
+    <!-- Table Header Row -->
+    <rect x="0" y="0" width="752" height="36" rx="8" fill="#181d24" />
+    <g fill="#94a3b8" font-size="10" font-weight="bold">
+      <text x="20" y="23">id (PK)</text>
+      <text x="130" y="23">parent_id</text>
+      <text x="250" y="23">name (leaf)</text>
+      <text x="400" y="23">is_dir</text>
+      <text x="480" y="23">size</text>
+      <text x="570" y="23">open_count</text>
+      <text x="670" y="23">last_opened</text>
+    </g>
+    <line x1="0" y1="36" x2="752" y2="36" stroke="#2c333a" stroke-width="1" />
+
+    <!-- Row 1 -->
+    <g transform="translate(0, 36)" font-size="10">
+      <rect width="752" height="36" fill="#121519" />
+      <text x="20" y="23" fill="#38bdf8">1</text>
+      <text x="130" y="23" fill="#64748b">0 (Root)</text>
+      <text x="250" y="23" fill="#e2e8f0" font-weight="bold">"C:"</text>
+      <text x="400" y="23" fill="#38bdf8">true</text>
+      <text x="480" y="23" fill="#64748b">0</text>
+      <text x="570" y="23" fill="#64748b">0</text>
+      <text x="670" y="23" fill="#64748b">-</text>
+      <line x1="0" y1="36" x2="752" y2="36" stroke="#1c2026" stroke-width="1" />
+    </g>
+
+    <!-- Row 2 -->
+    <g transform="translate(0, 72)" font-size="10">
+      <rect width="752" height="36" fill="#14181e" />
+      <text x="20" y="23" fill="#38bdf8">45</text>
+      <text x="130" y="23" fill="#38bdf8">1</text>
+      <text x="250" y="23" fill="#e2e8f0" font-weight="bold">"Users"</text>
+      <text x="400" y="23" fill="#38bdf8">true</text>
+      <text x="480" y="23" fill="#64748b">0</text>
+      <text x="570" y="23" fill="#64748b">0</text>
+      <text x="670" y="23" fill="#64748b">-</text>
+      <line x1="0" y1="36" x2="752" y2="36" stroke="#1c2026" stroke-width="1" />
+    </g>
+
+    <!-- Row 3 -->
+    <g transform="translate(0, 108)" font-size="10">
+      <rect width="752" height="36" fill="#121519" />
+      <text x="20" y="23" fill="#38bdf8">110</text>
+      <text x="130" y="23" fill="#38bdf8">45</text>
+      <text x="250" y="23" fill="#e2e8f0" font-weight="bold">"Documents"</text>
+      <text x="400" y="23" fill="#38bdf8">true</text>
+      <text x="480" y="23" fill="#64748b">0</text>
+      <text x="570" y="23" fill="#64748b">0</text>
+      <text x="670" y="23" fill="#64748b">-</text>
+      <line x1="0" y1="36" x2="752" y2="36" stroke="#1c2026" stroke-width="1" />
+    </g>
+
+    <!-- Row 4 (Target File) -->
+    <g transform="translate(0, 144)" font-size="10">
+      <rect width="752" height="42" fill="#0c1f2e" stroke="#0284c7" stroke-width="1" />
+      <text x="20" y="26" fill="#38bdf8" font-weight="bold">409</text>
+      <text x="130" y="26" fill="#38bdf8">110</text>
+      <text x="250" y="26" fill="#38bdf8" font-weight="bold">"2024.pdf"</text>
+      <text x="400" y="26" fill="#64748b">false</text>
+      <text x="480" y="26" fill="#cbd5e1">142,050</text>
+      <text x="570" y="26" fill="#f59e0b" font-weight="bold">14 (hot)</text>
+      <text x="670" y="26" fill="#cbd5e1">1730300400</text>
+    </g>
+
+    <!-- Footer Note -->
+    <g transform="translate(16, 204)">
+      <rect width="720" height="48" rx="6" fill="#181d24" stroke="#252a30" />
+      <text x="16" y="22" fill="#38bdf8" font-size="10" font-weight="bold">Storage Optimization: Zero Path Duplication</text>
+      <text x="16" y="38" fill="#94a3b8" font-size="9">Each row holds leaf name only. Reconstructing full path takes O(depth) indexed lookups (~0.05ms).</text>
+    </g>
+  </g>
+</svg>

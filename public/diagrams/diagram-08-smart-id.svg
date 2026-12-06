@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="100%" height="100%" style="background:#0e1012;border-radius:14px;border:1px solid #23272b">
+  <defs>
+    <pattern id="grid8" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#1c2024" />
+    </pattern>
+  </defs>
+
+  <rect width="800" height="360" fill="url(#grid8)" />
+
+  <!-- Header Plate -->
+  <rect x="24" y="18" width="752" height="34" rx="6" fill="#15181c" stroke="#2b3036" stroke-width="1" />
+  <circle cx="42" cy="35" r="4" fill="#38bdf8" />
+  <text x="56" y="39" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="12" font-weight="600" letter-spacing="1">PLATE 07 · 64-BIT SMART ID BITFIELD REGISTER ANATOMY</text>
+  <text x="760" y="39" text-anchor="end" fill="#64748b" font-family="ui-monospace, monospace" font-size="10">O(1) FILESYSTEM EVENT MAPPING</text>
+
+  <!-- Bitfield Box -->
+  <g transform="translate(40, 75)" font-family="ui-monospace, monospace">
+    <text x="0" y="16" fill="#94a3b8" font-size="11" font-weight="bold">64-BIT INTEGER (PRIMARY KEY `id`)</text>
+
+    <!-- Register Outer -->
+    <rect x="0" y="28" width="720" height="68" rx="8" fill="#12161b" stroke="#334155" stroke-width="1.5" />
+    
+    <!-- High 32 bits (Drive Index) -->
+    <rect x="6" y="34" width="350" height="56" rx="6" fill="#1e1b4b" stroke="#6366f1" stroke-width="1" />
+    <text x="18" y="56" fill="#a5b4fc" font-size="11" font-weight="bold">HIGH 32 BITS: DRIVE NUMBER</text>
+    <text x="18" y="74" fill="#818cf8" font-size="9">Bits 32..63 · e.g. 0 = C:, 1 = D:, 2 = E:</text>
+
+    <!-- Low 32 bits (MFT Record) -->
+    <rect x="364" y="34" width="350" height="56" rx="6" fill="#082f49" stroke="#0284c7" stroke-width="1" />
+    <text x="376" y="56" fill="#7dd3fc" font-size="11" font-weight="bold">LOW 32 BITS: MFT RECORD NUMBER</text>
+    <text x="376" y="74" fill="#38bdf8" font-size="9">Bits 0..31 · Record Index (0 to ~4,000,000)</text>
+
+    <!-- Mathematical Formula Box -->
+    <g transform="translate(0, 116)">
+      <rect width="720" height="42" rx="6" fill="#181d24" stroke="#252a30" />
+      <text x="20" y="26" fill="#e2e8f0" font-size="11">Formula: <tspan fill="#a5b4fc" font-weight="bold">id = (uint64(driveNumber) &lt;&lt; 32)</tspan> | <tspan fill="#7dd3fc" font-weight="bold">uint64(mftRecordNumber)</tspan></text>
+    </g>
+
+    <!-- Live Event Mapping Flow -->
+    <g transform="translate(0, 175)">
+      <rect width="720" height="68" rx="6" fill="#0f172a" stroke="#0284c7" stroke-opacity="0.4" />
+      <text x="16" y="24" fill="#38bdf8" font-size="11" font-weight="bold">Why this matters: Zero-Search Instant File Watcher Lookup</text>
+      <text x="16" y="44" fill="#94a3b8" font-size="10">When Windows Watcher says: "Record 12345 on Drive C changed":</text>
+      <text x="16" y="58" fill="#22c55e" font-size="10">→ Instantly calculates id = 12345 and updates SQL row in 0.01ms with no string search.</text>
+    </g>
+  </g>
+</svg>

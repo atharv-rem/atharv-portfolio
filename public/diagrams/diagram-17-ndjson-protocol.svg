@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="100%" height="100%" style="background:#0e1012;border-radius:14px;border:1px solid #23272b">
+  <defs>
+    <pattern id="grid17" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#1c2024" />
+    </pattern>
+  </defs>
+
+  <rect width="800" height="360" fill="url(#grid17)" />
+
+  <!-- Header Plate -->
+  <rect x="24" y="18" width="752" height="34" rx="6" fill="#15181c" stroke="#2b3036" stroke-width="1" />
+  <circle cx="42" cy="35" r="4" fill="#38bdf8" />
+  <text x="56" y="39" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="12" font-weight="600" letter-spacing="1">PLATE 15 · ASYNCHRONOUS NDJSON PROTOCOL ANATOMY</text>
+  <text x="760" y="39" text-anchor="end" fill="#64748b" font-family="ui-monospace, monospace" font-size="10">MULTIPLEXED STDIN / STDOUT IPC</text>
+
+  <!-- Two Communication Lanes -->
+  <g transform="translate(36, 75)" font-family="ui-monospace, monospace">
+    <!-- Left Lane: Rust Shell -->
+    <rect x="0" y="0" width="200" height="250" rx="8" fill="#14181e" stroke="#38bdf8" stroke-width="1.2" />
+    <rect x="12" y="12" width="176" height="26" rx="4" fill="#0c1f2e" />
+    <text x="24" y="29" fill="#38bdf8" font-size="11" font-weight="bold">Rust Shell (Tauri)</text>
+    <text x="14" y="60" fill="#94a3b8" font-size="9">• Manages Window UI</text>
+    <text x="14" y="76" fill="#94a3b8" font-size="9">• Tracks open request IDs</text>
+    <text x="14" y="92" fill="#94a3b8" font-size="9">• Async tokio channel</text>
+
+    <!-- Right Lane: Go Search Helper -->
+    <rect x="528" y="0" width="200" height="250" rx="8" fill="#14181e" stroke="#38bdf8" stroke-width="1.2" />
+    <rect x="540" y="12" width="176" height="26" rx="4" fill="#0c1f2e" />
+    <text x="552" y="29" fill="#38bdf8" font-size="11" font-weight="bold">Search Helper (Go)</text>
+    <text x="542" y="60" fill="#94a3b8" font-size="9">• bufio.Scanner(os.Stdin)</text>
+    <text x="542" y="76" fill="#94a3b8" font-size="9">• Goroutine per query</text>
+    <text x="542" y="92" fill="#94a3b8" font-size="9">• Answers over os.Stdout</text>
+
+    <!-- Center Message Exchange Pipes -->
+    <g transform="translate(200, 40)">
+      <!-- Request 41 -->
+      <path d="M 10 20 L 318 20" stroke="#38bdf8" stroke-width="2" />
+      <polygon points="318,16 326,20 318,24" fill="#38bdf8" />
+      <rect x="30" y="8" width="260" height="22" rx="4" fill="#18222f" stroke="#0284c7" />
+      <text x="38" y="23" fill="#e2e8f0" font-size="9">→ {"id":"41","type":"search","q":"inv"}</text>
+
+      <!-- Request 42 -->
+      <path d="M 10 65 L 318 65" stroke="#38bdf8" stroke-width="2" />
+      <polygon points="318,61 326,65 318,69" fill="#38bdf8" />
+      <rect x="30" y="53" width="260" height="22" rx="4" fill="#18222f" stroke="#0284c7" />
+      <text x="38" y="68" fill="#e2e8f0" font-size="9">→ {"id":"42","type":"search","q":"invoice"}</text>
+
+      <!-- Response 42 (Arrives first!) -->
+      <path d="M 318 110 L 10 110" stroke="#22c55e" stroke-width="2" />
+      <polygon points="10,106 2,110 10,114" fill="#22c55e" />
+      <rect x="30" y="98" width="260" height="22" rx="4" fill="#11291b" stroke="#16a34a" />
+      <text x="38" y="113" fill="#86efac" font-size="9">← {"id":"42","status":"ok","results":[...]}</text>
+
+      <!-- Response 41 (Arrives superseded) -->
+      <path d="M 318 155 L 10 155" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3,3" />
+      <polygon points="10,151 2,155 10,159" fill="#64748b" />
+      <rect x="30" y="143" width="260" height="22" rx="4" fill="#1a1c22" stroke="#475569" />
+      <text x="38" y="158" fill="#94a3b8" font-size="9">← {"id":"41","status":"superseded"}</text>
+    </g>
+
+    <!-- Bottom summary note -->
+    <text x="0" y="270" fill="#64748b" font-size="9">Every message carries an ID. Responses can return out of order without blocking the pipe.</text>
+  </g>
+</svg>

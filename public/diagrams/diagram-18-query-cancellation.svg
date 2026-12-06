@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="100%" height="100%" style="background:#0e1012;border-radius:14px;border:1px solid #23272b">
+  <defs>
+    <pattern id="grid18" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#1c2024" />
+    </pattern>
+  </defs>
+
+  <rect width="800" height="360" fill="url(#grid18)" />
+
+  <!-- Header Plate -->
+  <rect x="24" y="18" width="752" height="34" rx="6" fill="#15181c" stroke="#2b3036" stroke-width="1" />
+  <circle cx="42" cy="35" r="4" fill="#38bdf8" />
+  <text x="56" y="39" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="12" font-weight="600" letter-spacing="1">PLATE 16 · QUERY PREEMPTION &amp; CANCELLATION PIPELINE</text>
+  <text x="760" y="39" text-anchor="end" fill="#64748b" font-family="ui-monospace, monospace" font-size="10">SEARCH-AS-YOU-TYPE ENGINE</text>
+
+  <!-- Timeline Flow -->
+  <g transform="translate(36, 75)" font-family="ui-monospace, monospace">
+    <!-- Time axis line -->
+    <line x1="20" y1="20" x2="700" y2="20" stroke="#334155" stroke-width="2" />
+    <polygon points="700,16 710,20 700,24" fill="#334155" />
+    <text x="716" y="24" fill="#64748b" font-size="9">TIME</text>
+
+    <!-- Point T0: User types 'inv' -->
+    <circle cx="60" cy="20" r="5" fill="#38bdf8" />
+    <text x="40" y="42" fill="#38bdf8" font-size="10" font-weight="bold">T0: "inv"</text>
+    
+    <g transform="translate(40, 56)">
+      <rect width="180" height="74" rx="6" fill="#151b22" stroke="#334155" />
+      <text x="10" y="20" fill="#cbd5e1" font-size="9">Query #1 Starts</text>
+      <text x="10" y="34" fill="#94a3b8" font-size="8">Helper triggers SQLite scan</text>
+      <text x="10" y="48" fill="#94a3b8" font-size="8">context.WithCancel() created</text>
+      <rect x="10" y="54" width="160" height="12" rx="2" fill="#0284c7" fill-opacity="0.2" />
+      <text x="14" y="63" fill="#38bdf8" font-size="7">Scanning trigrams...</text>
+    </g>
+
+    <!-- Point T1: User types 'oice' (80ms later) -->
+    <circle cx="280" cy="20" r="5" fill="#f59e0b" />
+    <text x="250" y="42" fill="#fcd34d" font-size="10" font-weight="bold">T1 (+80ms): "invoice"</text>
+
+    <!-- Preemption Action -->
+    <path d="M 280 20 L 280 150 L 230 150" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="3,3" />
+    <polygon points="230,146 222,150 230,154" fill="#ef4444" />
+    
+    <g transform="translate(260, 56)">
+      <rect width="210" height="120" rx="6" fill="#1f1518" stroke="#ef4444" stroke-width="1.2" />
+      <text x="12" y="20" fill="#fca5a5" font-size="10" font-weight="bold">PREEMPTION TRIGGERED</text>
+      <text x="12" y="38" fill="#f87171" font-size="9">1. `cancel()` called on Query #1</text>
+      <text x="12" y="54" fill="#cbd5e1" font-size="8">2. SQLite aborts active disk query</text>
+      <text x="12" y="70" fill="#cbd5e1" font-size="8">3. Query #1 returns `superseded`</text>
+      <text x="12" y="86" fill="#94a3b8" font-size="8">4. UI drops old response silently</text>
+      <text x="12" y="104" fill="#ef4444" font-size="8" font-weight="bold">Stale search never overwrites UI!</text>
+    </g>
+
+    <!-- Point T2: Query 2 Executes Cleanly -->
+    <circle cx="530" cy="20" r="5" fill="#22c55e" />
+    <text x="500" y="42" fill="#4ade80" font-size="10" font-weight="bold">T2: Full Priority Search</text>
+
+    <g transform="translate(500, 56)">
+      <rect width="210" height="120" rx="6" fill="#112217" stroke="#16a34a" stroke-width="1.2" />
+      <text x="12" y="20" fill="#86efac" font-size="10" font-weight="bold">Query #2 Renders</text>
+      <text x="12" y="38" fill="#4ade80" font-size="9">No queue blockage</text>
+      <text x="12" y="54" fill="#cbd5e1" font-size="8">Heap ranks top 20 matches</text>
+      <text x="12" y="70" fill="#cbd5e1" font-size="8">Delivered in 28ms</text>
+      <rect x="12" y="82" width="186" height="26" rx="3" fill="#143320" />
+      <text x="18" y="98" fill="#4ade80" font-size="8" font-weight="bold">✓ Smooth, butter-fast typing</text>
+    </g>
+
+    <!-- Footer Note -->
+    <text x="0" y="240" fill="#64748b" font-size="9">Search-as-you-type feels instant because slow queries are killed mid-execution when new keys arrive.</text>
+  </g>
+</svg>

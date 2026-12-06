@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="100%" height="100%" style="background:#0e1012;border-radius:14px;border:1px solid #23272b">
+  <defs>
+    <pattern id="grid21" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#1c2024" />
+    </pattern>
+  </defs>
+
+  <rect width="800" height="360" fill="url(#grid21)" />
+
+  <!-- Header Plate -->
+  <rect x="24" y="18" width="752" height="34" rx="6" fill="#15181c" stroke="#2b3036" stroke-width="1" />
+  <circle cx="42" cy="35" r="4" fill="#38bdf8" />
+  <text x="56" y="39" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="12" font-weight="600" letter-spacing="1">PLATE 19 · ON-DEVICE OCR EXTRACTION &amp; STORAGE ISOLATION</text>
+  <text x="760" y="39" text-anchor="end" fill="#64748b" font-family="ui-monospace, monospace" font-size="10">IMAGES.DB SEGMENTATION ANATOMY</text>
+
+  <!-- Process Pipeline -->
+  <g transform="translate(36, 75)" font-family="ui-monospace, monospace">
+    <!-- Step 1: Images in folders -->
+    <g transform="translate(0, 0)">
+      <rect width="180" height="150" rx="8" fill="#14181e" stroke="#334155" />
+      <text x="14" y="24" fill="#cbd5e1" font-size="11" font-weight="bold">1. Image Folders</text>
+      <text x="14" y="42" fill="#94a3b8" font-size="9">Selected paths only:</text>
+      <g transform="translate(14, 52)" font-size="9">
+        <text x="0" y="14" fill="#64748b">• Screenshots/</text>
+        <text x="0" y="30" fill="#64748b">• Documents/</text>
+        <text x="0" y="46" fill="#64748b">• Pictures/</text>
+        <text x="0" y="62" fill="#64748b">• Downloads/</text>
+      </g>
+    </g>
+
+    <path d="M 180 75 L 220 75" stroke="#38bdf8" stroke-width="2" />
+    <polygon points="220,71 228,75 220,79" fill="#38bdf8" />
+
+    <!-- Step 2: Windows OCR Engine -->
+    <g transform="translate(228, 0)">
+      <rect width="210" height="150" rx="8" fill="#14181e" stroke="#38bdf8" stroke-width="1.2" />
+      <text x="14" y="24" fill="#38bdf8" font-size="11" font-weight="bold">2. Windows.Media.Ocr</text>
+      <text x="14" y="42" fill="#94a3b8" font-size="9">On-device recognition</text>
+      <g transform="translate(14, 55)" font-size="8">
+        <rect width="182" height="24" rx="3" fill="#0c1f2e" />
+        <text x="8" y="16" fill="#7dd3fc">100% offline, zero network</text>
+        <rect y="28" width="182" height="24" rx="3" fill="#0c1f2e" />
+        <text x="8" y="16" fill="#7dd3fc">Batches of 16 images</text>
+        <rect y="56" width="182" height="24" rx="3" fill="#0c1f2e" />
+        <text x="8" y="16" fill="#7dd3fc">Gentle background priority</text>
+      </g>
+    </g>
+
+    <path d="M 438 75 L 478 75" stroke="#f59e0b" stroke-width="2" />
+    <polygon points="478,71 486,75 478,79" fill="#f59e0b" />
+
+    <!-- Step 3: Isolated images.db -->
+    <g transform="translate(486, 0)">
+      <rect width="240" height="150" rx="8" fill="#1b1713" stroke="#f59e0b" stroke-width="1.2" />
+      <text x="14" y="24" fill="#fcd34d" font-size="11" font-weight="bold">3. Isolated `images.db`</text>
+      <text x="14" y="42" fill="#94a3b8" font-size="9">Strict separation from index.db</text>
+      <g transform="translate(14, 55)" font-size="8">
+        <rect width="212" height="24" rx="3" fill="#2d1c0b" />
+        <text x="8" y="16" fill="#fcd34d">Holds image OCR words &amp; boxes</text>
+        <rect y="28" width="212" height="40" rx="3" fill="#2d1c0b" stroke="#ef4444" stroke-dasharray="3,2" />
+        <text x="8" y="16" fill="#fca5a5" font-weight="bold">One-Click Wipe Button</text>
+        <text x="8" y="30" fill="#94a3b8">Delete in settings to reclaim 100% space</text>
+      </g>
+    </g>
+
+    <!-- Bottom summary banner -->
+    <g transform="translate(0, 175)">
+      <rect width="726" height="65" rx="8" fill="#14181e" stroke="#2c333a" />
+      <text x="20" y="24" fill="#e2e8f0" font-size="11" font-weight="bold">Zero Bloat on Primary Index</text>
+      <text x="20" y="42" fill="#94a3b8" font-size="9">OCR words live in their own dedicated database. If disabled or cleared, your core `index.db` is completely untouched.</text>
+      <text x="20" y="54" fill="#22c55e" font-size="8">`\ elasticity` finds screenshots of physics notes without uploading any pixels to the cloud.</text>
+    </g>
+  </g>
+</svg>

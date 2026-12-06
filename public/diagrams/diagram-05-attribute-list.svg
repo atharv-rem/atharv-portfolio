@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 370" width="100%" height="100%" style="background:#0e1012;border-radius:14px;border:1px solid #23272b">
+  <defs>
+    <pattern id="grid5" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#1c2024" />
+    </pattern>
+  </defs>
+
+  <rect width="800" height="370" fill="url(#grid5)" />
+
+  <!-- Header Plate -->
+  <rect x="24" y="18" width="752" height="34" rx="6" fill="#15181c" stroke="#2b3036" stroke-width="1" />
+  <circle cx="42" cy="35" r="4" fill="#38bdf8" />
+  <text x="56" y="39" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="12" font-weight="600" letter-spacing="1">PLATE 04 · NTFS FRAGMENTATION &amp; ATTRIBUTE LIST ANATOMY</text>
+  <text x="760" y="39" text-anchor="end" fill="#64748b" font-family="ui-monospace, monospace" font-size="10">NON-RESIDENT MFT EXTENTS</text>
+
+  <!-- MFT Record 0 (Primary) -->
+  <g transform="translate(36, 75)" font-family="ui-monospace, monospace">
+    <rect width="250" height="260" rx="8" fill="#14181e" stroke="#38bdf8" stroke-width="1.5" />
+    <rect x="12" y="12" width="226" height="26" rx="4" fill="#1e293b" />
+    <text x="20" y="29" fill="#38bdf8" font-size="11" font-weight="bold">Record 0: $MFT Self-Desc</text>
+
+    <!-- Attributes inside record 0 -->
+    <g transform="translate(12, 50)">
+      <rect x="0" y="0" width="226" height="34" rx="4" fill="#182029" stroke="#334155" />
+      <text x="10" y="16" fill="#94a3b8" font-size="9">0x10 $STANDARD_INFORMATION</text>
+      <text x="10" y="28" fill="#64748b" font-size="8">Timestamps · DOS Flags · Read-only</text>
+
+      <rect x="0" y="42" width="226" height="34" rx="4" fill="#182029" stroke="#334155" />
+      <text x="10" y="58" fill="#94a3b8" font-size="9">0x30 $FILE_NAME</text>
+      <text x="10" y="70" fill="#64748b" font-size="8">Namespace: POSIX/Win32 · "$MFT"</text>
+
+      <rect x="0" y="84" width="226" height="50" rx="4" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5" />
+      <text x="10" y="100" fill="#fcd34d" font-size="10" font-weight="bold">0x20 $ATTRIBUTE_LIST</text>
+      <text x="10" y="114" fill="#94a3b8" font-size="8">"The rest of my attributes</text>
+      <text x="10" y="126" fill="#94a3b8" font-size="8">are located on other records"</text>
+
+      <rect x="0" y="142" width="226" height="48" rx="4" fill="#182029" stroke="#334155" />
+      <text x="10" y="158" fill="#94a3b8" font-size="9">0x80 $DATA (Inline run)</text>
+      <text x="10" y="172" fill="#64748b" font-size="8">Fragment 1: Clusters 1000..1500</text>
+    </g>
+  </g>
+
+  <!-- Extent Pointer Arrow -->
+  <path d="M 274 195 C 330 195, 330 130, 386 130" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4,3" />
+  <polygon points="386,126 394,130 386,134" fill="#f59e0b" />
+  <text x="300" y="150" fill="#f59e0b" font-family="ui-monospace, monospace" font-size="9">Attribute Pointer</text>
+
+  <!-- External Non-Resident Records -->
+  <g transform="translate(396, 75)" font-family="ui-monospace, monospace">
+    <!-- Record Chunk 1 -->
+    <rect width="368" height="110" rx="8" fill="#14181e" stroke="#334155" stroke-width="1" />
+    <text x="16" y="24" fill="#e2e8f0" font-size="11" font-weight="bold">External Record Chunk #1 (Non-Resident)</text>
+    <rect x="16" y="36" width="336" height="56" rx="4" fill="#182029" stroke="#475569" />
+    <text x="24" y="54" fill="#38bdf8" font-size="10">0x80 $DATA (Extent 2: Clusters 5200..7800)</text>
+    <text x="24" y="68" fill="#94a3b8" font-size="9">Holds records for ~500,000 files</text>
+    <text x="24" y="82" fill="#22c55e" font-size="8">✓ Traversed correctly in v0.3.1</text>
+
+    <!-- Record Chunk 2 -->
+    <g transform="translate(0, 126)">
+      <rect width="368" height="124" rx="8" fill="#14181e" stroke="#ef4444" stroke-width="1" stroke-opacity="0.5" />
+      <text x="16" y="24" fill="#e2e8f0" font-size="11" font-weight="bold">External Record Chunk #2 (Far Cluster)</text>
+      <rect x="16" y="34" width="336" height="74" rx="4" fill="#1c1618" stroke="#7f1d1d" />
+      <text x="24" y="52" fill="#fca5a5" font-size="10">0x80 $DATA (Extent 3: Clusters 94000..99000)</text>
+      <text x="24" y="68" fill="#f87171" font-size="9">v0.3.0 Bug: Skipped because record was non-resident!</text>
+      <text x="24" y="84" fill="#94a3b8" font-size="8">Resulted in "missing files" on fragmented drives.</text>
+      <text x="24" y="98" fill="#22c55e" font-size="8">Fixed with size-bounded non-resident extent parser.</text>
+    </g>
+  </g>
+</svg>

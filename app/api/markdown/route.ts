@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
-import fs from "fs";
-import path from "path";
 import { getLatestCommit } from "@/lib/get-latest-commit";
 import { getProjects } from "@/lib/get-repo-details";
+import { getAllPosts, getPostBySlug } from "@/lib/posts";
 
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
@@ -69,47 +68,38 @@ ${projectsSection}
 - [Back to Home](/)
 `;
     } else if (requestPath === "/blog") {
+      const posts = getAllPosts();
+      let postsSection = "";
+      if (posts.length === 0) {
+        postsSection = "_No posts published yet._\n\n";
+      } else {
+        posts.forEach((p) => {
+          const dateStr = p.formattedDate ? ` (${p.formattedDate})` : "";
+          postsSection += `### [${p.title}](/blog/${p.slug})${dateStr}\n${p.excerpt || ""}\n\n`;
+        });
+      }
+
       markdown = `# Blog - Atharv Remeshan
 
-Coming soon...
+Thoughts on engineering, systems architecture, and building products.
 
----
+${postsSection}---
 - [Back to Home](/)
 `;
     } else if (requestPath.startsWith("/blog/")) {
       const slug = requestPath.replace(/^\/blog\//, "");
-      const postsDirectory = path.join(process.cwd(), "content/posts");
-      const filePath = path.join(postsDirectory, `${slug}.md`);
+      const post = getPostBySlug(slug);
 
-      if (fs.existsSync(filePath)) {
-        const fileContents = fs.readFileSync(filePath, "utf8");
-        // Split frontmatter and body
-        const match = fileContents.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
-        
-        if (match) {
-          const yamlBlock = match[1];
-          const body = match[2].trim();
-          const metadata: Record<string, string> = {};
-          yamlBlock.split("\n").forEach((line) => {
-            const parts = line.split(":");
-            if (parts.length >= 2) {
-              const key = parts[0].trim();
-              const value = parts.slice(1).join(":").trim().replace(/^['"]|['"]$/g, "");
-              metadata[key] = value;
-            }
-          });
+      if (post) {
+        markdown = `# ${post.title}
+*Published on: ${post.formattedDate || post.date || "Unknown date"}* · *${post.readingTime}*
 
-          markdown = `# ${metadata.title || slug}
-*Published on: ${metadata.date || "Unknown date"}*
-
-${body}
+${post.content}
 
 ---
 - [Back to Blog](/blog)
+- [Back to Home](/)
 `;
-        } else {
-          markdown = fileContents; // Fallback to raw contents if parsing fails
-        }
       } else {
         return new NextResponse("Post not found", { status: 404 });
       }

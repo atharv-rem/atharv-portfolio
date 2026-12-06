@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="100%" height="100%" style="background:#0e1012;border-radius:14px;border:1px solid #23272b">
+  <defs>
+    <filter id="glow-fast" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <pattern id="grid3" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#1c2024" />
+    </pattern>
+  </defs>
+
+  <rect width="800" height="380" fill="url(#grid3)" />
+
+  <!-- Header Plate -->
+  <rect x="24" y="18" width="752" height="34" rx="6" fill="#15181c" stroke="#2b3036" stroke-width="1" />
+  <circle cx="42" cy="35" r="4" fill="#38bdf8" />
+  <text x="56" y="39" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="12" font-weight="600" letter-spacing="1">PLATE 02 · FILESYSTEM DISK TRAVERSAL ANATOMY</text>
+  <text x="760" y="39" text-anchor="end" fill="#64748b" font-family="ui-monospace, monospace" font-size="10">MFT READING VS. FOLDER WALKING</text>
+
+  <!-- LEFT PANEL: Traditional Recursive Walking -->
+  <g transform="translate(24, 66)">
+    <rect width="364" height="290" rx="10" fill="#121519" stroke="#ef4444" stroke-width="1" stroke-opacity="0.4" />
+    <rect x="16" y="16" width="170" height="22" rx="4" fill="#2d1518" />
+    <text x="24" y="31" fill="#f87171" font-family="ui-monospace, monospace" font-size="10" font-weight="600">TRADITIONAL FOLDER WALK</text>
+    <text x="16" y="58" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">Recursively opens every directory</text>
+
+    <!-- Folder Tree Visual -->
+    <g transform="translate(16, 75)" font-family="ui-monospace, monospace" font-size="11">
+      <rect x="0" y="0" width="80" height="26" rx="4" fill="#1c2026" stroke="#475569" />
+      <text x="12" y="17" fill="#cbd5e1">C:\</text>
+
+      <!-- Level 1 -->
+      <path d="M 40 26 L 40 50 L 70 50" fill="none" stroke="#64748b" stroke-width="1.5" />
+      <rect x="70" y="38" width="90" height="24" rx="4" fill="#1c2026" stroke="#475569" />
+      <text x="78" y="54" fill="#cbd5e1">Users/</text>
+
+      <path d="M 40 50 L 40 90 L 70 90" fill="none" stroke="#64748b" stroke-width="1.5" />
+      <rect x="70" y="78" width="90" height="24" rx="4" fill="#1c2026" stroke="#475569" />
+      <text x="78" y="94" fill="#cbd5e1">Windows/</text>
+
+      <!-- Level 2 -->
+      <path d="M 160 50 L 190 50" fill="none" stroke="#64748b" stroke-width="1.5" />
+      <rect x="190" y="38" width="120" height="24" rx="4" fill="#1c2026" stroke="#475569" />
+      <text x="198" y="54" fill="#cbd5e1">Documents/</text>
+
+      <path d="M 250 62 L 250 85 L 270 85" fill="none" stroke="#64748b" stroke-width="1.5" />
+      <text x="275" y="89" fill="#94a3b8" font-size="9">2M sub-files...</text>
+    </g>
+
+    <!-- Chaotic Seek Lines -->
+    <path d="M 50 200 Q 120 180, 180 230 T 320 200" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="3,3" />
+    <path d="M 70 230 Q 180 210, 260 170 T 340 220" fill="none" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="2,2" />
+
+    <rect x="16" y="225" width="332" height="48" rx="6" fill="#1f1517" stroke="#7f1d1d" stroke-width="1" />
+    <text x="28" y="244" fill="#fca5a5" font-family="ui-monospace, monospace" font-size="10" font-weight="bold">Random I/O Seek Thrashing</text>
+    <text x="28" y="260" fill="#f87171" font-family="ui-monospace, monospace" font-size="9">2,000,000 files = 10+ minutes of disk grinding</text>
+  </g>
+
+  <!-- RIGHT PANEL: Master File Table ($MFT) Sequential Stream -->
+  <g transform="translate(412, 66)">
+    <rect width="364" height="290" rx="10" fill="#121519" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.6" />
+    <rect x="16" y="16" width="180" height="22" rx="4" fill="#0f2638" />
+    <text x="24" y="31" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="10" font-weight="600">BETTER SEARCH: $MFT STREAM</text>
+    <text x="16" y="58" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">Reads Master File Table as one continuous track</text>
+
+    <!-- The $MFT Ribbon Visual -->
+    <g transform="translate(16, 75)">
+      <text x="0" y="12" fill="#64748b" font-family="ui-monospace, monospace" font-size="9">PHYSICAL DISK $MFT CYLINDER (1024-BYTE RECORDS)</text>
+      <rect x="0" y="22" width="332" height="42" rx="6" fill="#181d24" stroke="#334155" stroke-width="1" />
+      
+      <!-- Record Slots -->
+      <rect x="6" y="28" width="46" height="30" rx="3" fill="#1e293b" />
+      <text x="12" y="47" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="8">REC 0</text>
+
+      <rect x="58" y="28" width="46" height="30" rx="3" fill="#1e293b" />
+      <text x="64" y="47" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="8">REC 1</text>
+
+      <rect x="110" y="28" width="46" height="30" rx="3" fill="#1e293b" />
+      <text x="116" y="47" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="8">REC 2</text>
+
+      <rect x="162" y="28" width="46" height="30" rx="3" fill="#1e293b" />
+      <text x="168" y="47" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="8">...</text>
+
+      <rect x="214" y="28" width="56" height="30" rx="3" fill="#1e293b" />
+      <text x="220" y="47" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="8">REC 2M</text>
+
+      <rect x="276" y="28" width="50" height="30" rx="3" fill="#0284c7" fill-opacity="0.2" stroke="#38bdf8" />
+      <text x="282" y="47" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="8">END</text>
+    </g>
+
+    <!-- Sequential Laser Sweep -->
+    <path d="M 32 170 L 332 170" stroke="#38bdf8" stroke-width="4" filter="url(#glow-fast)" />
+    <polygon points="332,165 344,170 332,175" fill="#38bdf8" />
+    <text x="32" y="196" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="10" font-weight="bold">Direct Volume Handle (\\.\C:)</text>
+    <text x="32" y="210" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="9">High-speed uninterrupted sequential read</text>
+
+    <!-- Speed Callout Card -->
+    <rect x="16" y="225" width="332" height="48" rx="6" fill="#0c2333" stroke="#0284c7" stroke-width="1" />
+    <text x="28" y="244" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="10" font-weight="bold">Pure Sequential Disk Throughput</text>
+    <text x="28" y="260" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="9">2,000,000 records indexed in ~10 seconds</text>
+  </g>
+</svg>

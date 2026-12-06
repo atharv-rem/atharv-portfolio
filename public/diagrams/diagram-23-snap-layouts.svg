@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="100%" height="100%" style="background:#0e1012;border-radius:14px;border:1px solid #23272b">
+  <defs>
+    <pattern id="grid23" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#1c2024" />
+    </pattern>
+  </defs>
+
+  <rect width="800" height="360" fill="url(#grid23)" />
+
+  <!-- Header Plate -->
+  <rect x="24" y="18" width="752" height="34" rx="6" fill="#15181c" stroke="#2b3036" stroke-width="1" />
+  <circle cx="42" cy="35" r="4" fill="#38bdf8" />
+  <text x="56" y="39" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="12" font-weight="600" letter-spacing="1">PLATE 21 · SNAP MODE WINDOW TILING COORDINATE ANATOMY</text>
+  <text x="760" y="39" text-anchor="end" fill="#64748b" font-family="ui-monospace, monospace" font-size="10">HOTKEY ALT+W LAYOUT MATRIX</text>
+
+  <!-- The 4 Snap Layout Screens -->
+  <g transform="translate(36, 75)" font-family="ui-monospace, monospace">
+    <!-- Screen 1: Halves -->
+    <g transform="translate(0, 0)">
+      <rect width="166" height="110" rx="6" fill="#14181e" stroke="#334155" />
+      <rect x="6" y="6" width="74" height="88" rx="4" fill="#082f49" stroke="#0284c7" />
+      <text x="43" y="55" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="bold">1</text>
+      <text x="43" y="70" text-anchor="middle" fill="#7dd3fc" font-size="8">50%</text>
+
+      <rect x="86" y="6" width="74" height="88" rx="4" fill="#082f49" stroke="#0284c7" />
+      <text x="123" y="55" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="bold">2</text>
+      <text x="123" y="70" text-anchor="middle" fill="#7dd3fc" font-size="8">50%</text>
+      
+      <!-- Taskbar representation -->
+      <rect x="6" y="98" width="154" height="6" rx="2" fill="#334155" />
+      <text x="83" y="130" text-anchor="middle" fill="#cbd5e1" font-size="9" font-weight="bold">Layout 1: Halves</text>
+    </g>
+
+    <!-- Screen 2: 2 Quarters + Half -->
+    <g transform="translate(186, 0)">
+      <rect width="166" height="110" rx="6" fill="#14181e" stroke="#334155" />
+      <rect x="6" y="6" width="74" height="42" rx="4" fill="#17253b" stroke="#38bdf8" />
+      <text x="43" y="30" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="bold">1</text>
+
+      <rect x="6" y="52" width="74" height="42" rx="4" fill="#17253b" stroke="#38bdf8" />
+      <text x="43" y="76" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="bold">2</text>
+
+      <rect x="86" y="6" width="74" height="88" rx="4" fill="#082f49" stroke="#0284c7" />
+      <text x="123" y="55" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="bold">3</text>
+
+      <rect x="6" y="98" width="154" height="6" rx="2" fill="#334155" />
+      <text x="83" y="130" text-anchor="middle" fill="#cbd5e1" font-size="9" font-weight="bold">Layout 2: 1/4 + 1/4 + 1/2</text>
+    </g>
+
+    <!-- Screen 3: Two-Thirds & One-Third -->
+    <g transform="translate(372, 0)">
+      <rect width="166" height="110" rx="6" fill="#14181e" stroke="#334155" />
+      <rect x="6" y="6" width="100" height="88" rx="4" fill="#082f49" stroke="#0284c7" />
+      <text x="56" y="55" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="bold">1</text>
+      <text x="56" y="70" text-anchor="middle" fill="#7dd3fc" font-size="8">66%</text>
+
+      <rect x="112" y="6" width="48" height="88" rx="4" fill="#17253b" stroke="#38bdf8" />
+      <text x="136" y="55" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="bold">2</text>
+      <text x="136" y="70" text-anchor="middle" fill="#7dd3fc" font-size="8">33%</text>
+
+      <rect x="6" y="98" width="154" height="6" rx="2" fill="#334155" />
+      <text x="83" y="130" text-anchor="middle" fill="#cbd5e1" font-size="9" font-weight="bold">Layout 3: 2/3 + 1/3</text>
+    </g>
+
+    <!-- Screen 4: Four Quarters -->
+    <g transform="translate(558, 0)">
+      <rect width="166" height="110" rx="6" fill="#14181e" stroke="#334155" />
+      <rect x="6" y="6" width="74" height="42" rx="4" fill="#17253b" stroke="#38bdf8" />
+      <text x="43" y="30" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="bold">1</text>
+
+      <rect x="86" y="6" width="74" height="42" rx="4" fill="#17253b" stroke="#38bdf8" />
+      <text x="123" y="30" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="bold">2</text>
+
+      <rect x="6" y="52" width="74" height="42" rx="4" fill="#17253b" stroke="#38bdf8" />
+      <text x="43" y="76" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="bold">3</text>
+
+      <rect x="86" y="52" width="74" height="42" rx="4" fill="#17253b" stroke="#38bdf8" />
+      <text x="123" y="76" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="bold">4</text>
+
+      <rect x="6" y="98" width="154" height="6" rx="2" fill="#334155" />
+      <text x="83" y="130" text-anchor="middle" fill="#cbd5e1" font-size="9" font-weight="bold">Layout 4: Quarters</text>
+    </g>
+
+    <!-- Bottom note on SPI_GETWORKAREA -->
+    <g transform="translate(0, 160)">
+      <rect width="724" height="65" rx="8" fill="#14181e" stroke="#252b32" />
+      <text x="20" y="24" fill="#38bdf8" font-size="11" font-weight="bold">Zero Overlap with Windows Taskbar</text>
+      <text x="20" y="42" fill="#94a3b8" font-size="9">Calculates monitor coordinates using `SystemParametersInfo(SPI_GETWORKAREA)` to preserve taskbar real estate.</text>
+      <text x="20" y="54" fill="#64748b" font-size="8">Honest limitation: Elevated admin windows cannot be rearranged by unprivileged user processes.</text>
+    </g>
+  </g>
+</svg>
