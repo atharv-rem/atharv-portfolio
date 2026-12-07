@@ -5,7 +5,7 @@ import { formatDistanceToNow } from "date-fns";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@/components/ui/tabs";
 import Image from "next/image";
 import { 
-  TypeScriptPill, JavaScriptPill, GoPill, CPill, PythonPill, ReactPill, 
+  TypeScriptPill, JavaScriptPill, GoPill, PythonPill, ReactPill, 
   AstroPill, TailwindPill, HTMLPill, CSSPill, ZustandPill, TanStackPill, 
   ElectricSQLPill, PostgreSQLPill, MySQLPill, RedisPill, PaperPill, 
   FramerPill, JavaPill, NextJSPill, FigmaPill 

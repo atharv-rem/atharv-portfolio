@@ -73,6 +73,21 @@ export const metadata: Metadata = {
   },
 };
 
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Atharv Remeshan",
+  url: "https://atharv.site",
+  description:
+    "Full-stack developer building scalable products with a focus on product design, system architecture, and creating impactful user experiences.",
+  sameAs: [
+    "https://github.com/atharv-rem",
+    "https://x.com/atharv_rem",
+    "https://www.instagram.com/atharv_remeshan/",
+    "https://www.linkedin.com/in/atharv-rem/",
+  ],
+};
+
 export default function RootLayout({  children,}: Readonly<{children: React.ReactNode;}>) {
   return (
     <html
@@ -91,6 +106,10 @@ export default function RootLayout({  children,}: Readonly<{children: React.Reac
             crossOrigin="anonymous"
             async
           ></script>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
+        />
       </head>
         <body>
           <Provider>
