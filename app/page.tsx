@@ -9,6 +9,9 @@ import { ReverseDiagonalBoxPattern } from "@/components/background-pattern/rever
 
 export default async function Home() {
   return (
+    <>
+    {/* React hoists this into <head> in the server-rendered HTML. */}
+    <link rel="me" href="https://portfolios.here/atharv-remeshan" />
     <ReverseDiagonalBoxPattern className="flex min-h-screen flex-col items-center justify-between relative">
       <div className="absolute inset-0 z-0" />
       <div className="bg-white dark:bg-neutral-900 flex min-h-screen flex-col items-center justify-between w-full max-w-[450px] px-4 border-l border-r border-neutral-200 dark:border-neutral-800 relative z-10">
@@ -21,5 +24,6 @@ export default async function Home() {
         <Footer />
       </div>
     </ReverseDiagonalBoxPattern>
+    </>
   );
 }
